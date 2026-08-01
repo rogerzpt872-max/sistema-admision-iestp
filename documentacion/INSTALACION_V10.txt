@@ -1,0 +1,18 @@
+INSTALACION DEL SISTEMA
+=======================
+
+1. Instale XAMPP con PHP 8.2 y MariaDB.
+2. Copie la carpeta admision_iestp dentro de C:\xampp\htdocs\
+3. Inicie Apache y MySQL desde el panel de XAMPP.
+4. Abra http://localhost/phpmyadmin
+5. Seleccione Importar.
+6. Importe database/bd_admision_iestp_V10_FINAL.sql
+7. Revise config/config.php y config/conexion.php.
+8. Confirme que la base se llame bd_admision_iestp.
+9. Abra http://localhost/admision_iestp/
+
+RECOMENDACIONES
+- No use tildes ni espacios en el nombre de la base de datos.
+- Mantenga habilitadas las extensiones PDO y pdo_mysql.
+- Conceda permisos de escritura a las carpetas de fotos, uploads y respaldos.
+- Cambie las contrasenas iniciales despues del primer ingreso.

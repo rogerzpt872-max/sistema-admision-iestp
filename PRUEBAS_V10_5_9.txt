@@ -1,0 +1,9 @@
+PRUEBAS V10.5.9
+1. Iniciar sesión como Administrador.
+2. Abrir Centro de Reportes.
+3. Generar PDF de Auditoría usando un rango de fechas.
+4. Descargar Excel/CSV de Auditoría con el mismo rango.
+5. Generar PDF y CSV de Usuarios.
+6. Verificar encabezado, logo, fecha, usuario y numeración de páginas.
+7. Confirmar en Auditoría la acción GENERAR_REPORTE.
+8. Importar sql/actualizacion_v10_5_9_reportes.sql una sola vez.

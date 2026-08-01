@@ -1,0 +1,11 @@
+PRUEBAS V10.5.7
+
+1. Importar sql/actualizacion_v10_5_7_respaldos_monitor.sql.
+2. Iniciar sesión como Administrador.
+3. Abrir Configuración > Copias de seguridad.
+4. Crear respaldos completo, estructura y datos.
+5. Descargar cada archivo y verificar que tenga extensión .sql.
+6. Eliminar un respaldo y comprobar el mensaje de confirmación.
+7. Abrir Monitor del sistema y revisar PHP, MySQL, espacio y permisos.
+8. Confirmar que un usuario sin permisos recibe acceso denegado.
+9. Revisar Auditoría para CREAR_RESPALDO, DESCARGAR_RESPALDO y ELIMINAR_RESPALDO.
