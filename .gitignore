@@ -1,0 +1,30 @@
+# Archivos temporales y copias de seguridad
+*.tmp
+*.log
+*.bak
+*.swp
+*.zip
+*.rar
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Variables o credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Datos generados durante la ejecución
+storage/logs/*
+storage/cache/*
+uploads/*
+fotos/*
+!uploads/.gitkeep
+!fotos/.gitkeep
+
+# Dependencias que pueden reinstalarse
+vendor/
+node_modules/
