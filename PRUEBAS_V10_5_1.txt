@@ -1,9 +1,0 @@
-PRUEBAS DEL NÚCLEO V10.5.1
-
-1. Abrir http://localhost/admision_iestp/login.php.
-2. Iniciar sesión con credenciales válidas y confirmar acceso al dashboard.
-3. Probar contraseña incorrecta y verificar el contador de intentos.
-4. Cerrar sesión y confirmar que una URL interna redirige al login.
-5. Abrir el sistema mediante la IP local, por ejemplo http://192.168.1.10/admision_iestp/.
-6. Revisar la tabla auditoria y confirmar LOGIN_EXITOSO, LOGIN_FALLIDO y LOGOUT.
-7. Confirmar que el menú cambia según los permisos del rol.

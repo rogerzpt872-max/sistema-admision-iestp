@@ -1,9 +1,0 @@
-PRUEBAS V10.5.4
-
-1. Iniciar sesión con un usuario autorizado.
-2. Abrir Dashboard y verificar los ocho indicadores.
-3. Confirmar que la recaudación mensual y los últimos pagos se muestran sin errores.
-4. Abrir Centro de Reportes.
-5. Descargar Auditoría en Excel/CSV usando un rango de fechas.
-6. Como Administrador, descargar Usuarios en Excel/CSV.
-7. Abrir ambos archivos en Excel y comprobar que las columnas estén separadas correctamente.

@@ -1,6 +1,0 @@
-1. Ejecute sql/actualizacion_v10_5_3_pagos_caja.sql en phpMyAdmin.
-2. Registre un pago y compruebe el comprobante B001 correlativo.
-3. Edite un pago y revise auditoría.
-4. Anule un pago con Administrador y revise auditoría.
-5. Abra caja/index.php, filtre fechas y revise totales.
-6. Registre un cierre en caja/cierre.php y confirme la diferencia.
