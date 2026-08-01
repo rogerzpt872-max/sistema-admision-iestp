@@ -1,0 +1,682 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #14213d;
+}
+
+.login-layout {
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(390px, .65fr);
+    gap: 28px;
+    padding: 30px;
+}
+
+.information-panel,
+.access-panel {
+    min-height: calc(100vh - 60px);
+}
+
+.information-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 18px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 24px;
+    background: rgba(1, 31, 70, .32);
+    box-shadow: 0 20px 55px rgba(0,0,0,.22);
+    backdrop-filter: blur(8px);
+    color: #fff;
+}
+
+.institution-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.institution-logo {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 12px rgba(0,0,0,.25));
+}
+
+.institution-brand span {
+    display: block;
+    margin-bottom: 4px;
+    color: rgba(255,255,255,.78);
+    font-size: 11px;
+}
+
+.institution-brand h1 {
+    margin: 0;
+    font-size: clamp(21px, 2.5vw, 35px);
+    line-height: 1.08;
+}
+
+.career-carousel {
+    position: relative;
+    min-height: 350px;
+    flex: 1 1 auto;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #08294f;
+    box-shadow: 0 14px 35px rgba(0,0,0,.24);
+}
+
+.carousel-viewport,
+.career-slide {
+    position: absolute;
+    inset: 0;
+}
+
+.career-slide {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .55s ease;
+}
+
+.career-slide.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.career-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 70px 28px 27px;
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,20,50,.94)
+        );
+}
+
+.career-code {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.18);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.slide-overlay h2 {
+    margin: 10px 0 7px;
+    font-size: clamp(24px, 3vw, 39px);
+}
+
+.slide-overlay p {
+    max-width: 700px;
+    margin: 0;
+    color: rgba(255,255,255,.84);
+    line-height: 1.55;
+}
+
+.slide-overlay small {
+    display: block;
+    margin-top: 9px;
+    font-weight: 700;
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.30);
+    border-radius: 50%;
+    background: rgba(0,26,62,.55);
+    color: #fff;
+    cursor: pointer;
+    font-size: 30px;
+    transform: translateY(-50%);
+}
+
+.carousel-control.previous {
+    left: 15px;
+}
+
+.carousel-control.next {
+    right: 15px;
+}
+
+.carousel-dots {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 4;
+    display: flex;
+    gap: 7px;
+}
+
+.carousel-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.45);
+    cursor: pointer;
+}
+
+.carousel-dots button.active {
+    width: 25px;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.welcome-panel {
+    flex: 1 1 auto;
+    padding: 28px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.09);
+}
+
+.welcome-panel h2 {
+    margin: 0;
+    font-size: 38px;
+}
+
+.welcome-panel p {
+    color: rgba(255,255,255,.82);
+    line-height: 1.6;
+}
+
+.process-information {
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 15px;
+    background: rgba(255,255,255,.09);
+}
+
+.information-title span {
+    color: rgba(255,255,255,.70);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .10em;
+}
+
+.information-title h3 {
+    margin: 4px 0 13px;
+    font-size: 20px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.statistics-grid article {
+    padding: 11px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.10);
+    text-align: center;
+}
+
+.statistics-grid strong,
+.statistics-grid span {
+    display: block;
+}
+
+.statistics-grid strong {
+    font-size: 23px;
+}
+
+.statistics-grid span {
+    margin-top: 3px;
+    color: rgba(255,255,255,.73);
+    font-size: 10px;
+}
+
+.information-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.information-details p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.institution-notice {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid #63e69c;
+    border-radius: 6px;
+    background: rgba(0,0,0,.18);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.access-panel {
+    display: grid;
+    place-items: center;
+}
+
+.login-card {
+    width: min(100%, 455px);
+    padding: 34px;
+    border: 1px solid rgba(255,255,255,.60);
+    border-radius: 22px;
+    background: rgba(255,255,255,.95);
+    box-shadow: 0 24px 65px rgba(0,0,0,.32);
+    backdrop-filter: blur(10px);
+}
+
+.login-card-header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.login-card-header img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+}
+
+.login-card-header > span {
+    display: inline-flex;
+    margin-top: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #eaf2ff;
+    color: var(--login-primary);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.login-card-header h2 {
+    margin: 12px 0 6px;
+    color: #11223e;
+    font-size: 27px;
+}
+
+.login-card-header p {
+    margin: 0;
+    color: #6d7b8f;
+    font-size: 13px;
+}
+
+.alert {
+    margin-bottom: 16px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.alert.warning {
+    border: 1px solid #edc662;
+    background: #fff7d9;
+    color: #7a5900;
+}
+
+.alert.danger {
+    border: 1px solid #ff9da5;
+    background: #fff0f1;
+    color: #b41f2c;
+}
+
+.form-field {
+    margin-bottom: 17px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.input-wrap {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #ccd7e5;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--login-secondary);
+    box-shadow: 0 0 0 3px rgba(13,103,232,.11);
+}
+
+.input-symbol {
+    display: grid;
+    width: 45px;
+    place-items: center;
+    color: var(--login-primary);
+    font-size: 12px;
+}
+
+.input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 11px 0 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+}
+
+.password-toggle {
+    align-self: stretch;
+    padding: 0 13px;
+    border: 0;
+    border-left: 1px solid #dbe3ed;
+    background: #f4f7fb;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 0 17px;
+    color: #526176;
+    font-size: 11px;
+}
+
+.login-button {
+    width: 100%;
+    min-height: 49px;
+    border: 0;
+    border-radius: 9px;
+    background:
+        linear-gradient(
+            135deg,
+            var(--login-primary),
+            var(--login-secondary)
+        );
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 900;
+    box-shadow: 0 10px 22px rgba(13,103,232,.24);
+}
+
+.login-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e7ef;
+    color: #748195;
+    font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+
+    .login-layout {
+        grid-template-columns: minmax(0, 1fr) 390px;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .information-panel,
+    .access-panel {
+        min-height: calc(100vh - 40px);
+    }
+
+    .information-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .login-layout {
+        display: block;
+        padding: 14px;
+    }
+
+    .information-panel {
+        min-height: auto;
+        margin-bottom: 14px;
+        padding: 16px;
+    }
+
+    .career-carousel {
+        min-height: 330px;
+    }
+
+    .process-information {
+        display: none;
+    }
+
+    .access-panel {
+        min-height: auto;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .institution-brand {
+        align-items: flex-start;
+    }
+
+    .institution-logo {
+        width: 58px;
+        height: 58px;
+    }
+
+    .career-carousel {
+        min-height: 300px;
+    }
+
+    .slide-overlay {
+        padding: 60px 18px 20px;
+    }
+
+    .slide-overlay h2 {
+        font-size: 24px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .login-card {
+        padding: 25px 19px;
+    }
+
+    .login-footer {
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* Enlaces institucionales del login */
+.institution-social-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.institution-social-links a {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 10px;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition:
+        background .15s ease,
+        transform .15s ease;
+}
+
+.institution-social-links a:hover {
+    background: rgba(255,255,255,.18);
+    transform: translateY(-1px);
+}
+
+.information-details a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.information-link {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.12);
+    text-decoration: none !important;
+    font-weight: 800;
+}
+
+.institution-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 11px;
+}
+
+.institution-quick-links a {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    padding: 0 10px;
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 7px;
+    background: rgba(255,255,255,.09);
+    color: #fff;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.institution-quick-links a:hover {
+    background: rgba(255,255,255,.18);
+}
+
+@media (max-width: 700px) {
+
+    .institution-social-links {
+        width: 100%;
+        margin-top: 12px;
+        margin-left: 0;
+    }
+}
+
+
+/* Mejoras finales */
+:root{
+  --login-transition:.2s ease;
+}
+
+.login-card,
+.information-panel,
+.career-carousel,
+.carousel-control,
+.carousel-dots button,
+.login-button,
+.password-toggle,
+.institution-social-links a,
+.institution-quick-links a{
+  transition:all var(--login-transition);
+}
+
+.login-card:hover,
+.information-panel:hover{
+  box-shadow:0 28px 70px rgba(0,0,0,.28);
+}
+
+.carousel-control:hover{
+  background:rgba(0,26,62,.75);
+  transform:translateY(-50%) scale(1.05);
+}
+
+.login-button:hover{
+  filter:brightness(.97);
+  transform:translateY(-1px);
+}
+
+.password-toggle:hover{
+  background:#eaf1fb;
+}
+
+.login-button:focus-visible,
+.password-toggle:focus-visible,
+.carousel-control:focus-visible,
+.carousel-dots button:focus-visible,
+.input-wrap input:focus-visible,
+.institution-social-links a:focus-visible,
+.institution-quick-links a:focus-visible{
+  outline:3px solid rgba(13,103,232,.22);
+  outline-offset:2px;
+}
+
+.institution-social-links a:hover,
+.institution-quick-links a:hover{
+  transform:translateY(-1px);
+}
+
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+}
+}
